@@ -322,7 +322,7 @@ Shared Components
     justify-content: center;
     align-items: center;
     gap: 1rem;
-    padding: 0;
+	padding: 0;
     margin: 0;
     width: 100%;
 }
@@ -745,22 +745,9 @@ Contact Page
 /* Contact Image (Left on desktop, bottom on mobile) */
 
 .contact-page__image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    max-width: 45rem;
-}
-
-.contact-page__image img {
-    width: 100%;
     height: auto;
-    object-fit: contain;
-    transition: transform 0.2s ease;
-}
-
-.contact-page__image:hover img {
-    transform: scale(1.05);
+    width: 65%;
+	margin: 0 auto;
 }
 
 /* Contact Info (Right on desktop, top on mobile) */
@@ -774,6 +761,12 @@ Contact Page
 }
 
 /* Social Media Section */
+.contact-page__social-media {
+	width: 80%;
+	margin: 4rem auto;
+	padding: 2rem 4rem !important;
+    border: 0.2rem solid var(--border-color);
+}
 
 .contact-page__social-media h2 {
     margin-bottom: 2rem;
@@ -808,11 +801,12 @@ Contact Page
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 2rem;
+	padding: 0 !important;
     background-color: rgba(255, 255, 255, 0.5);
     border: 0.2rem solid var(--border-color);
-    border-radius: 0.5rem;
     transition: all 0.2s ease;
+	margin: 4rem 2rem;
+	margin-bottom: 0;
 }
 
 .contact-page__email:hover {
@@ -821,11 +815,15 @@ Contact Page
 }
 
 .contact-page__email a {
+	display: block;
+	width: 100%;
     font-size: 2.2rem;
     font-weight: 600;
     color: var(--text-color-primary);
     text-decoration: none;
+	text-align: center;
     transition: all 0.2s ease;
+    padding: 2rem;
 }
 
 .contact-page__email a:hover {
@@ -1164,33 +1162,35 @@ Gallery Item (Modal)
 Bio page
 ======================================== */
 .bio {
-	padding-top: 4rem;
+    padding-top: 4rem;
 
-	p {
-		font-size: 1.4rem;
-		text-align: justify;
-		text-justify: inter-word;
-		text-wrap: pretty;
-		hyphens: auto;
-		line-height: 1.8;
-	}
+    p {
+        font-size: 1.4rem;
+        text-align: justify;
+        text-justify: inter-word;
+        text-wrap: pretty;
+        hyphens: auto;
+        line-height: 1.8;
+    }
 
-	h2 {
-		margin-top: 4rem;
-		margin-bottom: 2rem;
-	}
+    h2 {
+        margin-top: 4rem;
+        margin-bottom: 2rem;
+    }
 }
 
 .bio div[lang="es"] {
-	h1, h2, p {
-		text-align-last: end;
-	}
+    h1,
+    h2,
+    p {
+        text-align-last: end;
+    }
 }
 
 .bio__picture {
-	width: 40%;
-	padding: 4rem 4rem 8rem 4rem;
-	margin: 0 auto;
+    width: 40%;
+    padding: 4rem 4rem 8rem 4rem;
+    margin: 0 auto;
 }
 
 /* ========================================
@@ -1374,7 +1374,7 @@ Media queries
     }
 
     .gallery__section-images {
-		grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr 1fr;
         padding: 0;
         gap: 2rem;
     }
@@ -1393,14 +1393,14 @@ Utilities
 }
 
 .two-columns-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 2rem;
-	margin-bottom: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 4rem;
 
-	div {
-		padding: 0 2rem;
-	}
+    div {
+        padding: 0 2rem;
+    }
 }
 
 /* Screen reader only utility to keep HTML semantic but visually hidden */

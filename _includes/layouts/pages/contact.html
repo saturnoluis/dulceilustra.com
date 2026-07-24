@@ -3,31 +3,28 @@ layout: main
 ---
 
 <main class="contact-page">
-    <div class="contact-page__container">
-        <!-- Right panel on desktop (top on mobile): Social media, email, and content -->
-        <div class="contact-page__info">
-            <!-- Social Media Links -->
-            {% include "components/social-links.html", containerClass:
-            "contact-page__social-media", showHeading: true %}
-
+    <div class="two-columns-grid">
+        <article>
+            <!-- Page Content -->
+            <div class="contact-page__content">{{ content }}</div>
             <!-- Email Link -->
             <div class="contact-page__email">
                 <a href="mailto:hello@dulceilustra.com">
                     hello@dulceilustra.com
                 </a>
             </div>
-
-            <!-- Page Content -->
-            <div class="contact-page__content">{{ content }}</div>
-        </div>
-
-        <!-- Left panel on desktop (bottom on mobile): Contact image -->
-        <div class="contact-page__image">
+        </article>
+        <aside>
+            <!-- Contact image decoration -->
             <img
                 src="/images/dulceilustra__contacto.gif"
                 alt=""
                 role="presentation"
+				class="contact-page__image"
             />
-        </div>
+            <!-- Social Media Links -->
+            {% include "components/social-links.html", containerClass:
+            "contact-page__social-media", showHeading: true, %}
+        </aside>
     </div>
 </main>
