@@ -13,6 +13,9 @@ layout: main
                     hello@dulceilustra.com
                 </a>
             </div>
+            <!-- Social Media Links -->
+            {% include "components/social-links.html", containerClass:
+            "contact-page__social-media", showHeading: true, %}
         </article>
         <aside>
             <!-- Contact image decoration -->
@@ -22,9 +25,6 @@ layout: main
                 role="presentation"
 				class="contact-page__image"
             />
-            <!-- Social Media Links -->
-            {% include "components/social-links.html", containerClass:
-            "contact-page__social-media", showHeading: true, %}
         </aside>
     </div>
 </main>

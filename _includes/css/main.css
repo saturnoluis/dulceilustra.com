@@ -211,6 +211,7 @@ Header & Navigation
     border-bottom: 0.2rem solid var(--border-color);
     padding: 2rem 0;
     margin-bottom: 4rem;
+	user-select: none;
 }
 
 .header__logo {
@@ -328,7 +329,10 @@ Shared Components
 }
 
 .social-media__item {
-    width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -338,13 +342,14 @@ Shared Components
     display: flex;
     align-items: center;
     width: 100%;
-    padding-left: 7rem;
+    padding-left: 6.4rem;
     font-weight: 600;
     text-decoration: none;
     color: var(--text-color-primary);
     background-size: contain;
     background-repeat: no-repeat;
     opacity: 0.7;
+	transform: translateX(-1rem);
     transition: all 0.2s ease;
 }
 
@@ -674,7 +679,7 @@ Home Page
 .home__social-media .social-media__link {
     flex-direction: column;
     justify-content: center;
-    height: 8rem;
+    height: 6rem;
     font-size: 2.7rem;
 }
 
@@ -746,8 +751,8 @@ Contact Page
 
 .contact-page__image {
     height: auto;
-    width: 65%;
 	margin: 0 auto;
+	padding: 4rem;
 }
 
 /* Contact Info (Right on desktop, top on mobile) */
@@ -762,8 +767,7 @@ Contact Page
 
 /* Social Media Section */
 .contact-page__social-media {
-	width: 80%;
-	margin: 4rem auto;
+	margin: 2rem;
 	padding: 2rem 4rem !important;
     border: 0.2rem solid var(--border-color);
 }
@@ -834,20 +838,24 @@ Contact Page
 /* Page Content */
 
 .contact-page__content {
-    font-size: 2rem;
-    line-height: 1.4;
     color: var(--text-color-primary);
 }
 
 .contact-page__content p {
+    font-size: 1.4rem;
+    text-align: justify;
+    text-justify: inter-word;
+    text-wrap: pretty;
+    hyphens: auto;
+    line-height: 1.8;
     margin: 0 0 1.5rem;
 }
 
 .contact-page__content h1,
 .contact-page__content h2,
 .contact-page__content h3 {
+	font-size: 6rem;
     margin-bottom: 1rem;
-    text-transform: uppercase;
 }
 
 /* ========================================
@@ -1395,12 +1403,17 @@ Utilities
 .two-columns-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-bottom: 4rem;
+    gap: 1rem;
 
     div {
         padding: 0 2rem;
     }
+}
+
+@media (max-width: 512px) {
+	.two-columns-grid {
+		grid-template-columns: 1fr;
+	}
 }
 
 /* Screen reader only utility to keep HTML semantic but visually hidden */
