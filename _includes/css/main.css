@@ -1201,6 +1201,29 @@ Bio page
     margin: 0 auto;
 }
 
+@media (max-width: 512px) {
+	.bio__picture {
+		width: 80%;
+	}
+
+	.bio div[lang="en"],
+	.bio div[lang="es"] {
+		h1,
+		h2,
+		p {
+			text-align-last: start;
+		}
+	}
+	
+	.bio div[lang="en"],
+	.bio div[lang="es"] {
+		h1,
+		h2 {
+			font-size: 4rem;
+		}
+	}
+}
+
 /* ========================================
 Media queries
 ======================================== */
