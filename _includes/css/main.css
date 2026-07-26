@@ -32,10 +32,6 @@ CSS Reset & Base Styles (extracted from Pico.css)
     background-color: rgba(60, 60, 60, 0.2);
 }
 
-/* ========================================
-CSS Variables & Base Elements
-======================================== */
-
 html {
     --page-width: 120rem;
     --font-size-base: 9px;
@@ -43,7 +39,6 @@ html {
     --font-family-base: "Roboto", sans-serif;
     --background-color: #ebebeb;
     --backdrop-color: rgba(235, 235, 235, 0.9);
-    --backdrop-blur: 0.2rem;
     --border-color: #3c3c3c;
     --text-color-primary: #3c3c3c;
     --text-color-primary--light: #5c5c5c;
@@ -68,6 +63,7 @@ body {
     margin: 0;
     min-height: 100dvh;
     scroll-padding-top: 4rem;
+	user-select: none;
 }
 
 h1,
@@ -190,17 +186,6 @@ Main Layout
     padding: 0 4rem;
     max-width: var(--page-width);
     min-height: calc(100dvh - calc(99vw / 9));
-}
-
-#main-modal-container {
-    position: fixed;
-    top: 10%;
-    left: 10%;
-    width: 80%;
-    height: 80%;
-    display: none;
-    background-color: rgba(0, 0, 0, 0.5);
-    z-index: 1000;
 }
 
 /* ========================================
@@ -738,31 +723,12 @@ Contact Page
     padding-bottom: 8rem;
 }
 
-.contact-page__container {
-    display: flex;
-    flex-direction: row-reverse;
-    gap: 4rem;
-    align-items: center;
-    justify-content: center;
-    min-height: 60dvh;
-}
-
 /* Contact Image (Left on desktop, bottom on mobile) */
 
 .contact-page__image {
     height: auto;
 	margin: 0 auto;
 	padding: 4rem;
-}
-
-/* Contact Info (Right on desktop, top on mobile) */
-
-.contact-page__info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    max-width: 50rem;
 }
 
 /* Social Media Section */
@@ -819,7 +785,11 @@ Contact Page
 }
 
 .contact-page__email a {
-	display: block;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
 	width: 100%;
     font-size: 2.2rem;
     font-weight: 600;
@@ -828,11 +798,20 @@ Contact Page
 	text-align: center;
     transition: all 0.2s ease;
     padding: 2rem;
+	
+	img {
+		transform: rotate(0deg) scale(1.2);
+		transition: transform 0.2s;
+	}
 }
 
 .contact-page__email a:hover {
     font-size: 2.5rem;
     color: var(--text-color-primary--light);
+
+	img {
+		transform: rotate(-37deg) scale(1.5);
+	}
 }
 
 /* Page Content */
@@ -986,22 +965,6 @@ Gallery Page
     transform: scale(1.05);
 }
 
-#gallery__modal-wrapper {
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 100dvw;
-    height: 100dvh;
-    max-height: 100dvh;
-    padding: 2rem;
-    background-color: rgba(255, 255, 255, 0.8);
-    box-sizing: border-box;
-}
-
 /* ========================================
 Gallery Item (Modal)
 ======================================== */
@@ -1135,11 +1098,11 @@ Gallery Item (Modal)
     line-height: 1.2;
 }
 
-.gallery-item__footer .gallery-item__footer-button.right {
+.gallery-item__footer .gallery-item__footer-button--right {
     justify-content: flex-end;
 }
 
-.gallery-item__footer .gallery-item__footer-button.right img {
+.gallery-item__footer .gallery-item__footer-button--right img {
     transform: rotate(180deg);
 }
 
@@ -1149,7 +1112,7 @@ Gallery Item (Modal)
 }
 
 .gallery-item__footer
-    .gallery-item__footer-button.right
+    .gallery-item__footer-button--right
     .gallery-item__footer-button__legend {
     text-align: right;
 }
@@ -1171,57 +1134,32 @@ Bio page
 ======================================== */
 .bio {
     padding-top: 4rem;
-
-    p {
-        font-size: 1.4rem;
-        text-align: justify;
-        text-justify: inter-word;
-        text-wrap: pretty;
-        hyphens: auto;
-        line-height: 1.8;
-    }
-
-    h2 {
-        margin-top: 4rem;
-        margin-bottom: 2rem;
-    }
 }
 
-.bio div[lang="es"] {
-    h1,
-    h2,
-    p {
-        text-align-last: end;
-    }
+.bio p {
+    font-size: 1.4rem;
+    text-align: justify;
+    text-justify: inter-word;
+    text-wrap: pretty;
+    hyphens: auto;
+    line-height: 1.8;
+}
+
+.bio h2 {
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+}
+
+.bio div[lang="es"] h1,
+.bio div[lang="es"] h2,
+.bio div[lang="es"] p {
+    text-align-last: end;
 }
 
 .bio__picture {
     width: 40%;
     padding: 4rem 4rem 8rem 4rem;
     margin: 0 auto;
-}
-
-@media (max-width: 512px) {
-	.bio__picture {
-		width: 80%;
-	}
-
-	.bio div[lang="en"],
-	.bio div[lang="es"] {
-		h1,
-		h2,
-		p {
-			text-align-last: start;
-		}
-	}
-	
-	.bio div[lang="en"],
-	.bio div[lang="es"] {
-		h1,
-		h2 {
-			font-size: 4rem;
-		}
-	}
 }
 
 /* ========================================
@@ -1347,19 +1285,8 @@ Media queries
         transform: scale(1.3);
     }
 
-    /* Contact Page Mobile */
-    .contact-page__container {
-        flex-direction: column;
-        gap: 4rem;
-    }
-
     .contact-page__image {
         max-width: 60dvw;
-    }
-
-    .contact-page__info {
-        max-width: 100%;
-        width: 100%;
     }
 
     .contact-page__social-media {
@@ -1384,6 +1311,32 @@ Media queries
     .footer {
         height: calc(99vw / 7);
     }
+}
+
+@media (max-width: 512px) {
+	.bio__picture {
+		width: 80%;
+	}
+
+	.bio div[lang="en"] h1,
+	.bio div[lang="en"] h2,
+	.bio div[lang="en"] p,
+	.bio div[lang="es"] h1,
+	.bio div[lang="es"] h2,
+	.bio div[lang="es"] p {
+		text-align-last: start;
+	}
+
+	.bio div[lang="en"] h1,
+	.bio div[lang="en"] h2,
+	.bio div[lang="es"] h1,
+	.bio div[lang="es"] h2 {
+		font-size: 4rem;
+	}
+
+	.two-columns-grid {
+		grid-template-columns: 1fr;
+	}
 }
 
 @media (max-width: 480px) {
@@ -1427,16 +1380,10 @@ Utilities
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-
-    div {
-        padding: 0 2rem;
-    }
 }
 
-@media (max-width: 512px) {
-	.two-columns-grid {
-		grid-template-columns: 1fr;
-	}
+.two-columns-grid div {
+    padding: 0 2rem;
 }
 
 /* Screen reader only utility to keep HTML semantic but visually hidden */
@@ -1450,6 +1397,10 @@ Utilities
     clip: rect(0, 0, 0, 0);
     border: 0;
 }
+
+/* ========================================
+Artwork Details (Gallery Item Caption)
+======================================== */
 
 .artwork-details {
     text-align: end;

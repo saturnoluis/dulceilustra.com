@@ -12,7 +12,7 @@
 
     <body>
         <div class="main-container">
-            <header class="header margin-bottom">
+            <header class="header">
                 <nav class="header__nav">
                     <a class="header__logo" href="/">
                         <img
@@ -43,7 +43,7 @@
                         </li></ul>
                 </nav>
             </header>
-            <div class="content">
+            <div>
 <main class="gallery">
     <nav class="gallery__categories">
         <!-- Category: Digital Art -->
@@ -78,14 +78,14 @@
     </nav>
 
     
-    <div class="gallery__content">
+    <div>
 <dialog open class="gallery-item-dialog">
     <section class="gallery-item">
         <div class="gallery-item__container">
             <header class="gallery-item__header">
                 <a
                     href="/gallery"
-                    id="close-buttton"
+                    id="close-button"
                     class="gallery-item__close-button"
                 >
                     <span class="close-label es">Cerrar</span>
@@ -94,7 +94,7 @@
                 </a>
             </header>
             <div class="gallery-item__content">
-<figure class="artwork-item">
+<figure>
     <!-- The image itself -->
     <img
         src="25-008.webp"
@@ -111,7 +111,7 @@
             <dd>Lápiz sobre papel 250g/m²</dd>
 
             <dt class="sr-only">Price</dt>
-            <dd class="price">200€</dd>
+            <dd>200€</dd>
 
             <dt class="sr-only">Reference</dt>
             <dd class="reference"># 25-008</dd>
@@ -123,7 +123,7 @@
                 <a
                     href="#"
                     id="prev-button"
-                    class="gallery-item__footer-button gallery-item__footer-button--prev"
+                    class="gallery-item__footer-button"
                     style="opacity: 0; pointer-events: none"
                 >
                     <img
@@ -144,7 +144,7 @@
                 <a
                     href="#"
                     id="next-button"
-                    class="gallery-item__footer-button gallery-item__footer-button--next right"
+                    class="gallery-item__footer-button gallery-item__footer-button--right"
                     style="opacity: 0; pointer-events: none"
                 >
                     <div class="gallery-item__footer-button__legend">
@@ -219,7 +219,7 @@
 
         // Update close button with hash
         if (hash) {
-            const goBackLink = document.getElementById("close-buttton");
+            const goBackLink = document.getElementById("close-button");
             goBackLink.href = "/gallery" + hash;
         }
 

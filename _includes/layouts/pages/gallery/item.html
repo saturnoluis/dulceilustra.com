@@ -8,7 +8,7 @@ layout: gallery
             <header class="gallery-item__header">
                 <a
                     href="/gallery"
-                    id="close-buttton"
+                    id="close-button"
                     class="gallery-item__close-button"
                 >
                     <span class="close-label es">Cerrar</span>
@@ -21,7 +21,7 @@ layout: gallery
                 <a
                     href="#"
                     id="prev-button"
-                    class="gallery-item__footer-button gallery-item__footer-button--prev"
+                    class="gallery-item__footer-button"
                     style="opacity: 0; pointer-events: none"
                 >
                     <img
@@ -42,7 +42,7 @@ layout: gallery
                 <a
                     href="#"
                     id="next-button"
-                    class="gallery-item__footer-button gallery-item__footer-button--next right"
+                    class="gallery-item__footer-button gallery-item__footer-button--right"
                     style="opacity: 0; pointer-events: none"
                 >
                     <div class="gallery-item__footer-button__legend">
@@ -133,7 +133,7 @@ layout: gallery
 
         // Update close button with hash
         if (hash) {
-            const goBackLink = document.getElementById("close-buttton");
+            const goBackLink = document.getElementById("close-button");
             goBackLink.href = "/gallery" + hash;
         }
 
