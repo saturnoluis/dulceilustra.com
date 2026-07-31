@@ -516,6 +516,14 @@ Home Page
         left: 0;
         z-index: 100;
         padding: 2rem 2rem;
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 0.3s ease;
+
+        &.home__animation__controls--hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
     }
 
     .home__animation__buttons {

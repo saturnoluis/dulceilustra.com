@@ -45,8 +45,12 @@ layout: layouts/main.html
             <div class="home__animation__controls">
                 <div class="home__animation__buttons">
                     <button class="play-button" type="button">
-                        <img src="/css/icons/play.svg" alt="Play video" />
-                        Play
+                        <img
+                            id="play-button-icon"
+                            src="/css/icons/play.svg"
+                            alt="Play video"
+                        />
+                        <span id="play-button-text">Play</span>
                     </button>
                     <a
                         class="expand-button"
@@ -234,4 +238,61 @@ layout: layouts/main.html
 
     // Set initial cursor style
     trackContainer.style.cursor = "grab";
+
+    // Home animation play/pause
+    const video = document.getElementById("colorcitos");
+    const playButton = document.querySelector(".play-button");
+    const playButtonIcon = document.getElementById("play-button-icon");
+    const playButtonText = document.getElementById("play-button-text");
+    const animationContainer = document.querySelector(".home__animation");
+    const controls = document.querySelector(".home__animation__controls");
+
+    const setPlayingState = (isPlaying) => {
+        if (isPlaying) {
+            playButtonIcon.src = "/css/icons/play-pause.svg";
+            playButtonIcon.alt = "Pause video";
+            playButtonText.textContent = "Pause";
+            showControls();
+        } else {
+            playButtonIcon.src = "/css/icons/play.svg";
+            playButtonIcon.alt = "Play video";
+            playButtonText.textContent = "Play";
+            showControls();
+        }
+    };
+
+    const toggleVideo = () => {
+        if (video.paused) {
+            video.volume = 0.8;
+            video.play();
+        } else {
+            video.pause();
+        }
+    };
+
+    let controlsTimer = null;
+
+    const hideControls = () => {
+        controls.classList.add("home__animation__controls--hidden");
+    };
+
+    const showControls = () => {
+        clearTimeout(controlsTimer);
+        controls.classList.remove("home__animation__controls--hidden");
+        if (!video.paused) {
+            controlsTimer = setTimeout(hideControls, 2500);
+        }
+    };
+
+    playButton.addEventListener("click", toggleVideo);
+    video.addEventListener("click", toggleVideo);
+    video.addEventListener("ended", () => setPlayingState(false));
+    animationContainer.addEventListener("mousemove", showControls);
+    animationContainer.addEventListener("touchstart", showControls);
+
+    const expandButton = document.querySelector(".expand-button");
+    expandButton.addEventListener("click", () => {
+        video.load();
+        setPlayingState(false);
+    });
 </script>
