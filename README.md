@@ -8,15 +8,15 @@ The site showcases Dulce's artwork across four categories: **digital art**, **pa
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Static Site Generator | [Eleventy](https://www.11ty.dev/) v3 |
-| Templating | Liquid / HTML |
-| Markdown | markdown-it |
-| CSS | Custom CSS + [PostCSS](https://postcss.org/) / [cssnano](https://cssnano.co/) |
-| JavaScript | Vanilla JS |
-| Fonts | Staatliches (headings), Roboto (body) |
-| Deployment | GitHub Pages (`docs/` directory) |
+| Layer                 | Technology                                                                    |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Static Site Generator | [Eleventy](https://www.11ty.dev/) v3                                          |
+| Templating            | Liquid / HTML                                                                 |
+| Markdown              | markdown-it                                                                   |
+| CSS                   | Custom CSS + [PostCSS](https://postcss.org/) / [cssnano](https://cssnano.co/) |
+| JavaScript            | Vanilla JS                                                                    |
+| Fonts                 | Staatliches (headings), Roboto (body)                                         |
+| Deployment            | GitHub Pages (`docs/` directory)                                              |
 
 ## Directory Structure
 
@@ -41,12 +41,12 @@ The site showcases Dulce's artwork across four categories: **digital art**, **pa
 
 ## Commands
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start dev server with live reload at `localhost:8080` |
-| `npm run build` | Build static site + minify CSS |
-| `npm run serve` | Serve the built site from `docs/` on port 8081 |
-| `npm run format` | Format source files with Prettier |
+| Command          | Description                                           |
+| ---------------- | ----------------------------------------------------- |
+| `npm run dev`    | Start dev server with live reload at `localhost:8080` |
+| `npm run build`  | Build static site + minify CSS                        |
+| `npm run serve`  | Serve the built site from `docs/` on port 8081        |
+| `npm run format` | Format source files with Prettier                     |
 
 ## Build
 
