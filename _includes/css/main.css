@@ -46,6 +46,7 @@ html {
     --text-color-secondary: #98979a;
     --text-color-secondary--light: #b8b7b9;
     --text-color-secondary--lighter: #d8d7d8;
+	--text-color-inverted: #ffffff;
     --image-border-radius: 0rem;
     --image-size-preview: 26rem;
     --carousel-size: 26rem;
@@ -493,13 +494,56 @@ Home Page
 /* Animation Section */
 
 .home__animation {
+	position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     overflow: hidden;
+	aspect-ratio: 4 / 3;
+    margin: 1rem auto;
     border-radius: var(--image-border-radius);
+
+	.home__animation__controls {
+		position: absolute;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 2rem;
+		width: 100%;
+		bottom: 0;
+		left: 0;
+		z-index: 100;
+		padding: 2rem 2rem;
+	}
+
+	.home__animation__buttons {
+		width: 100%;
+		height: 5rem;
+		background: rgba(0, 0, 0, 0.5);
+		display: flex;
+		justify-content: space-between;
+		padding: 0 1.5rem;
+		align-items: center;
+
+		.expand-button,
+		.play-button {
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			gap: 0.5rem;
+			color: var(--text-color-inverted);
+			font-family: var(--font-family-heading);
+			font-size: 3rem;
+
+			img {
+				height: 3rem;
+				filter: invert();
+			}
+		}
+	}
 }
 
 .home__animation video {
